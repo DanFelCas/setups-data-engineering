@@ -10,6 +10,7 @@ This repository contains complete setup guides for building and managing a moder
 | [PostgreSQL](./postgresql-setup.md) | Powerful open-source relational database for transactional workloads.        |
 | [Apache Superset](./superset-setup.md) | Modern data exploration and visualization platform.                        |
 | [Apache Airflow](./airflow_setup/airflow-setup.md) | Workflow orchestration tool for authoring, scheduling, and monitoring ETL pipelines. |
+| [dbt](./dbt-setup.md) | SQL-based transformation layer for building and testing data models in Snowflake. |
 
 ---
 
@@ -30,6 +31,7 @@ If you are setting up the full stack, the suggested order is:
 2. **ClickHouse** – data warehouse for high-speed analytical queries.
 3. **Apache Superset** – connects to PostgreSQL/ClickHouse for visualization.
 4. **Apache Airflow** – optional, for orchestrating ETL pipelines into these databases.
+5. **dbt** – optional, for defining and testing SQL transformations on top of your data warehouse.
 
 ---
 
