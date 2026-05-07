@@ -1,10 +1,10 @@
-# 🚀 Apache Airflow Setup Guide (Production-Ready with CeleryExecutor)
+# Apache Airflow Setup Guide (Production-Ready with CeleryExecutor)
 
 This guide walks you through deploying **Apache Airflow with Docker Compose**, using a **CeleryExecutor**, **PostgreSQL**, and **Redis**. It follows best practices for a production-like setup.
 
 ---
 
-## 📦 1. Classic Installation (Official Apache Airflow Method)
+## 1. Classic Installation (Official Apache Airflow Method)
 
 The Apache Airflow team provides an official `docker-compose.yaml` for quick, production-like deployment.
 
@@ -14,7 +14,7 @@ The Apache Airflow team provides an official `docker-compose.yaml` for quick, pr
 curl -LfO 'https://airflow.apache.org/docs/apache-airflow/2.9.3/docker-compose.yaml'
 ```
 
-> ⚙️ If you're using your own version, refer to [`docker-compose.yaml`](https://github.com/your-org/airflow-setup/blob/main/docker-compose.yaml)
+> If you're using your own version, refer to [`docker-compose.yaml`](https://github.com/your-org/airflow-setup/blob/main/docker-compose.yaml)
 
 ### Step 2: Create Required Directories
 
@@ -59,7 +59,7 @@ docker compose up -d
 
 ---
 
-## 🔧 2. Custom Setup Requirements
+## 2. Custom Setup Requirements
 
 If you prefer a more configurable or production-hardened setup, follow this custom layout.
 
@@ -83,7 +83,7 @@ airflow-setup/
 └── .env
 ```
 
-> 📁 Files:
+> Files:
 > - [`docker-compose.yaml`](./docker-compose.yaml)
 > - [`Dockerfile.airflow`](./Dockerfile.airflow)
 
@@ -110,14 +110,14 @@ POSTGRES_USER=airflow
 POSTGRES_PASSWORD=airflow
 ```
 
-> 🔐 **Generate Fernet Key**:
+> **Generate Fernet Key**:
 > ```bash
 > python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 > ```
 
 ---
 
-## 📄 3. `requirements.txt` Example
+## 3. `requirements.txt` Example
 
 To include additional Python dependencies:
 
@@ -138,7 +138,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 ---
 
-## 🚀 4. Step-by-Step Deployment
+## 4. Step-by-Step Deployment
 
 ### Step 1: (Optional) Initialize the Database via SQL
 
@@ -148,7 +148,7 @@ CREATE USER airflow WITH PASSWORD 'airflow';
 CREATE DATABASE airflow_db OWNER airflow;
 ```
 
-> 📄 File: [`airflow_db_init.sql`](https://github.com/your-org/airflow-setup/blob/main/airflow_db_init.sql)
+> File: [`airflow_db_init.sql`](https://github.com/your-org/airflow-setup/blob/main/airflow_db_init.sql)
 
 ### Step 2: Build and Launch
 
@@ -163,7 +163,7 @@ This will:
 
 ---
 
-## 🧩 5. Services Breakdown
+## 5. Services Breakdown
 
 | Service              | Role                                  | Port           |
 |----------------------|---------------------------------------|----------------|
@@ -178,7 +178,7 @@ This will:
 
 ---
 
-## ✅ 6. Post-Setup Verification
+## 6. Post-Setup Verification
 
 - UI: [http://localhost:8080](http://localhost:8080)
 - Logs:
@@ -189,7 +189,7 @@ This will:
 
 ---
 
-## 🧼 7. Cleanup
+## 7. Cleanup
 
 ```bash
 docker compose down -v
@@ -201,7 +201,7 @@ This will:
 
 ---
 
-## 📁 8. Mounted Volumes
+## 8. Mounted Volumes
 
 | Host Folder         | Container Path           | Purpose              |
 |---------------------|--------------------------|-----------------------|
@@ -212,7 +212,7 @@ This will:
 
 ---
 
-## ⚠️ 9. Notes & Tips
+## 9. Notes & Tips
 
 - `.env` must match the compose file's expectations.
 - DAGs auto-refresh without needing restarts.
@@ -221,7 +221,7 @@ This will:
 
 ---
 
-## 📚 10. References
+## 10. References
 
 - [Apache Airflow Docs](https://airflow.apache.org/docs/)
 - [CeleryExecutor Guide](https://airflow.apache.org/docs/apache-airflow/stable/executor/celery.html)

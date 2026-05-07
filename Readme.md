@@ -1,8 +1,8 @@
-# 🧰 Data Platform Setup Guides
+# Data Platform Setup Guides
 
 This repository contains complete setup guides for building and managing a modern analytics stack on Ubuntu. Each guide is designed to help you install, configure, and secure popular tools used in data engineering, analytics, and visualization.
 
-## 📚 Available Guides
+## Available Guides
 
 | Tool             | Description                                               |
 |------------------|-----------------------------------------------------------|
@@ -14,7 +14,7 @@ This repository contains complete setup guides for building and managing a moder
 
 ---
 
-## 🛠️ Recommended Environment
+## Recommended Environment
 
 - Ubuntu Server 22.04 or 24.04
 - sudo/root privileges
@@ -23,7 +23,7 @@ This repository contains complete setup guides for building and managing a moder
 
 ---
 
-## ✅ Setup Order Recommendation
+## Setup Order Recommendation
 
 If you are setting up the full stack, the suggested order is:
 
@@ -35,7 +35,7 @@ If you are setting up the full stack, the suggested order is:
 
 ---
 
-## 🧾 How to Use the Guides
+## How to Use the Guides
 
 Each guide is a standalone Markdown file that includes:
 
