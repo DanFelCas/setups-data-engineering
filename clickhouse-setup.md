@@ -1,10 +1,10 @@
-# 🚀 ClickHouse Setup Guide (Ubuntu)
+# ClickHouse Setup Guide (Ubuntu)
 
 This guide walks you through installing ClickHouse on Ubuntu, configuring users and roles, enabling remote access, and applying basic security best practices.
 
 ---
 
-## 📦 Installation
+## Installation
 
 ###  Set Up the ClickHouse APT Repository
 
@@ -29,7 +29,7 @@ echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg arch=${ARCH}] ht
 sudo apt-get update
 ```
 
-### 💾 Install ClickHouse Server and Client
+### Install ClickHouse Server and Client
 
 ```bash
 sudo apt-get install -y clickhouse-server clickhouse-client
@@ -37,7 +37,7 @@ sudo apt-get install -y clickhouse-server clickhouse-client
 
 ---
 
-## 🚀 Start and Enable ClickHouse
+## Start and Enable ClickHouse
 
 ```bash
 sudo systemctl start clickhouse-server
@@ -54,7 +54,7 @@ sudo systemctl status clickhouse-server
 
 ### Check connection
 
-## 🔍 Test ClickHouse Client
+## Test ClickHouse Client
 
 ```bash
 clickhouse-client
@@ -68,7 +68,7 @@ clickhouse-client --password
 
 ---
 
-## 🌐 Enable Remote Access
+## Enable Remote Access
 
 ### Edit Configuration
 
@@ -82,7 +82,7 @@ Find and set:
 <listen_host>0.0.0.0</listen_host>
 ```
 
-> 💡 Optionally, enable HTTP UI tools like Tabix by ensuring `<http_server_default_response>` is not commented out.
+> Optionally, enable HTTP UI tools like Tabix by ensuring `<http_server_default_response>` is not commented out.
 
 ### Apply Changes
 
@@ -92,9 +92,9 @@ sudo systemctl restart clickhouse-server
 
 ---
 
-## 🔐 Create Admin User (XML Method - Optional)
+## Create Admin User (XML Method - Optional)
 
-> ⚠️ XML user creation is optional and less flexible than SQL. Prefer SQL unless needed for bootstrap.
+> XML user creation is optional and less flexible than SQL. Prefer SQL unless needed for bootstrap.
 
 ### Back Up and Edit Config
 
@@ -197,7 +197,7 @@ SET DEFAULT ROLE readonly TO user;
 ```
 ---
 
-## 🎯 Grant Database Permissions
+## Grant Database Permissions
 
 ```sql
 -- Grant basic read access
@@ -210,7 +210,7 @@ GRANT ALL ON your_database.* TO daniel;
 
 ---
 
-## 🔥 Configure Firewall for Remote Access (Optional)
+## Configure Firewall for Remote Access (Optional)
 
 ```bash
 sudo ufw allow 8123/tcp    # HTTP interface
@@ -218,6 +218,6 @@ sudo ufw allow 9000/tcp    # Native TCP interface
 sudo ufw enable
 ```
 
-> ⚠️ Only expose ports if needed, and restrict by IP range when possible.
+> Only expose ports if needed, and restrict by IP range when possible.
 
 ---

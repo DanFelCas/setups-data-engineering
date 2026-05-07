@@ -1,10 +1,10 @@
-# 🐘 PostgreSQL Setup Guide (Ubuntu)
+# PostgreSQL Setup Guide (Ubuntu)
 
 This guide walks you through installing PostgreSQL on Ubuntu, configuring users, enabling remote access, and applying basic security best practices.
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### Install Latest Version
 
@@ -46,7 +46,7 @@ sudo systemctl status postgresql
 
 ---
 
-## ⚙️ Basic Setup
+## Basic Setup
 
 ### Set Postgres Password
 
@@ -97,7 +97,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO your_user;
 
 ---
 
-## 🌐 Enable Remote Connections
+## Enable Remote Connections
 
 ### Allow PostgreSQL to Listen on All IPs
 
@@ -129,7 +129,7 @@ Add:
 host    all             all             0.0.0.0/0               scram-sha-256
 ```
 
-> ⚠️ Use a specific IP range instead of `0.0.0.0/0` for production environments.
+> Use a specific IP range instead of `0.0.0.0/0` for production environments.
 
 ---
 
@@ -141,17 +141,17 @@ sudo systemctl restart postgresql
 
 ---
 
-## 🔐 Security Notes
+## Security Notes
 
-- ✅ Prefer `scram-sha-256` over `md5` or `trust` authentication.
-- ✅ Use firewalls and restrict incoming access to known IPs.
-- ✅ Disable or secure the default `postgres` role if not needed.
-- ✅ Enable SSL for encrypted connections when accessing remotely.
-- ✅ Monitor and rotate credentials regularly.
+- [x] Prefer `scram-sha-256` over `md5` or `trust` authentication.
+- [x] Use firewalls and restrict incoming access to known IPs.
+- [x] Disable or secure the default `postgres` role if not needed.
+- [x] Enable SSL for encrypted connections when accessing remotely.
+- [x] Monitor and rotate credentials regularly.
 
 ---
 
-## 🛠 Useful Commands
+## Useful Commands
 
 ### PostgreSQL Prompt
 
@@ -184,7 +184,7 @@ psql -h <server_ip> -U your_user -d your_database -W
 
 ---
 
-## 💾 Backup & Restore (Optional)
+## Backup & Restore (Optional)
 
 ### Backup
 
@@ -198,11 +198,11 @@ pg_dump -U your_user -d your_database -F c -f db.backup
 pg_restore -U your_user -d new_database db.backup
 ```
 
-> 📝 You must create the target database (`new_database`) beforehand.
+> You must create the target database (`new_database`) beforehand.
 
 ---
 
-## 📖 Resources
+## Resources
 
 - [PostgreSQL Documentation](https://www.postgresql.org/docs/)
 - [pg_hba.conf Explained](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)
