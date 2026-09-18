@@ -1,12 +1,12 @@
-# Apache Airflow Setup Guide (Production-Ready with CeleryExecutor)
+# Apache Airflow Setup Guide (Local Dev & Production-Ready Deployments with CeleryExecutor)
 
-This guide walks you through deploying **Apache Airflow with Docker Compose**, using a **CeleryExecutor**, **PostgreSQL**, and **Redis**. It follows best practices for a production-like setup.
+This guide walks you through deploying **Apache Airflow with Docker Compose**, using a **CeleryExecutor**, **PostgreSQL**, and **Redis**. It covers two paths: a quick local setup using Apache's official quick-start file, and a custom, production-hardened setup.
 
 ---
 
 ## 1. Classic Installation (Official Apache Airflow Method)
 
-The Apache Airflow team provides an official `docker-compose.yaml` for quick, production-like deployment.
+The Apache Airflow team provides an official `docker-compose.yaml` for local development and testing. **This is not intended for production** — it uses a single Postgres instance, no secrets management, and a hardcoded default admin user.
 
 ### Step 1: Download the Official Docker Compose File
 
@@ -19,20 +19,20 @@ curl -LfO 'https://airflow.apache.org/docs/apache-airflow/2.9.3/docker-compose.y
 ### Step 2: Create Required Directories
 
 ```bash
-mkdir -p ./dags ./logs ./plugins
+mkdir -p ./dags ./logs ./plugins ./config
 ```
 
-> These will be mounted into the containers to persist DAGs, logs, and plugins.
+> These will be mounted into the containers to persist DAGs, logs, plugins, and config.
 
 ### Step 3: Create Minimal `.env` File
 
 Only the `AIRFLOW_UID` is needed for permission mapping:
 
-```env
-AIRFLOW_UID=$(id -u)
+```bash
+echo -e "AIRFLOW_UID=$(id -u)" > .env
 ```
 
-> Save this as `.env` in the root of the project.
+> Run this from your project root, alongside your `docker-compose.yaml` — it creates `.env` directly.
 
 ### Step 4: Initialize the Airflow Database
 
@@ -59,11 +59,13 @@ docker compose up -d
 
 ---
 
-## 2. Custom Setup Requirements
+## 2. Custom Setup (Production-Hardened)
 
-If you prefer a more configurable or production-hardened setup, follow this custom layout.
+For a production-hardened deployment, follow this custom layout instead of the quick-start file.
 
-### Prerequisites
+*Everything from here through Section 2.6 (Cleanup) applies to this custom setup — not the classic installation above.*
+
+### 2.1 Prerequisites
 
 - Docker & Docker Compose installed
 - Full `.env` file (see below)
@@ -87,9 +89,7 @@ airflow-setup/
 > - [`docker-compose.yaml`](./docker-compose.yaml)
 > - [`Dockerfile.airflow`](./Dockerfile.airflow)
 
----
-
-### Full `.env` File for Custom Setup
+### 2.2 Full `.env` File for Custom Setup
 
 ```env
 AIRFLOW_UID=50000
@@ -115,9 +115,7 @@ POSTGRES_PASSWORD=airflow
 > python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 > ```
 
----
-
-## 3. `requirements.txt` Example
+### 2.3 `requirements.txt` Example
 
 To include additional Python dependencies:
 
@@ -136,11 +134,9 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 ```
 
----
+### 2.4 Step-by-Step Deployment
 
-## 4. Step-by-Step Deployment
-
-### Step 1: (Optional) Initialize the Database via SQL
+**Step 1: (Optional) Initialize the Database via SQL**
 
 ```sql
 -- airflow_db_init.sql
@@ -150,7 +146,7 @@ CREATE DATABASE airflow_db OWNER airflow;
 
 > File: [`airflow_db_init.sql`](https://github.com/your-org/airflow-setup/blob/main/airflow_db_init.sql)
 
-### Step 2: Build and Launch
+**Step 2: Build and Launch**
 
 ```bash
 docker compose up --build
@@ -161,9 +157,7 @@ This will:
 - Use the environment from `.env`
 - Start all Airflow components
 
----
-
-## 5. Services Breakdown
+### 2.5 Services Breakdown
 
 | Service              | Role                                  | Port           |
 |----------------------|---------------------------------------|----------------|
@@ -176,43 +170,33 @@ This will:
 | `flower`             | Optional Celery UI                    | 5555           |
 | `airflow-init`       | Initialization + admin user creation  | —              |
 
----
-
-## 6. Post-Setup Verification
+### 2.6 Post-Setup Verification & Cleanup
 
 - UI: [http://localhost:8080](http://localhost:8080)
 - Logs:
-  ```bash
+```bash
   docker compose logs -f airflow-webserver
-  ```
+```
 - Flower (if enabled): [http://localhost:5555](http://localhost:5555)
 
----
-
-## 7. Cleanup
-
+Cleanup:
 ```bash
 docker compose down -v
 ```
+This stops all services and removes volumes and networks.
 
-This will:
-- Stop all services
-- Remove volumes and networks
+### 2.7 Mounted Volumes
 
----
-
-## 8. Mounted Volumes
-
-| Host Folder         | Container Path           | Purpose              |
-|---------------------|--------------------------|-----------------------|
-| `./airflow/dags/`   | `/opt/airflow/dags/`     | DAG definitions       |
-| `./airflow/logs/`   | `/opt/airflow/logs/`     | Task logs             |
-| `./airflow/plugins/`| `/opt/airflow/plugins/`  | Custom plugins        |
-| `./airflow/config/` | `/opt/airflow/config/`   | Optional configs      |
+| Host Folder          | Container Path            | Purpose         |
+|-----------------------|---------------------------|------------------|
+| `./airflow/dags/`     | `/opt/airflow/dags/`      | DAG definitions  |
+| `./airflow/logs/`     | `/opt/airflow/logs/`      | Task logs        |
+| `./airflow/plugins/`  | `/opt/airflow/plugins/`   | Custom plugins   |
+| `./airflow/config/`   | `/opt/airflow/config/`    | Optional configs |
 
 ---
 
-## 9. Notes & Tips
+## 3. Notes & Tips
 
 - `.env` must match the compose file's expectations.
 - DAGs auto-refresh without needing restarts.
@@ -221,7 +205,7 @@ This will:
 
 ---
 
-## 10. References
+## 4. References
 
 - [Apache Airflow Docs](https://airflow.apache.org/docs/)
 - [CeleryExecutor Guide](https://airflow.apache.org/docs/apache-airflow/stable/executor/celery.html)
